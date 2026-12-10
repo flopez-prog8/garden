@@ -306,7 +306,7 @@ export default function App() {
                         borrarProyecto(p.id);
                       }}
                       title="Borrar proyecto"
-                      className="hidden text-tintaSuave hover:text-white group-hover:block"
+                      className="text-tintaSuave transition hover:text-white"
                     >
                       ×
                     </span>
