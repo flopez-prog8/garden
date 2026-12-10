@@ -13,7 +13,7 @@ actualiza en cada entregable.
 | **Método** | Plantillas (`AGENTS.md` + `sdd/`) que se copian a cada proyecto | [`templates/`](templates/) |
 | **Skill** | Instrucciones para agentes (Claude Code / OpenCode) | [`skills/zen-sdd/SKILL.md`](skills/zen-sdd/SKILL.md) |
 | **CLI** | Herramienta de línea de comandos `sdd` | [`cli/`](cli/) |
-| **Panel** | Dashboard de seguimiento (localhost) | `panel-sdd/` *(fase 2)* |
+| **Panel** | Dashboard de seguimiento (localhost, privado) | [`panel-sdd/`](panel-sdd/) |
 
 ## Cómo funciona (en 30 segundos)
 
@@ -56,6 +56,18 @@ O úsala directa, sin instalar:
 ```bash
 node cli/bin/sdd.js init mi-proyecto
 ```
+
+### 3. Panel
+
+```bash
+cd panel-sdd
+npm install
+npm run dev        # abre http://localhost:5173 (solo tú lo ves)
+```
+
+Tus proyectos y tareas viven en tu navegador (`localStorage`), no en la nube.
+Importa/exporta JSON para respaldar o mover entre equipos. Ver
+[`panel-sdd/README.md`](panel-sdd/README.md).
 
 ## Uso
 
