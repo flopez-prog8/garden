@@ -10,7 +10,7 @@ const TEMPLATES = path.resolve(__dirname, '..', '..', 'templates');
 const SDD = path.join(process.cwd(), 'sdd');
 const SPECS = path.join(SDD, 'specs');
 
-// Banners disponibles en ../banners: yin-yang.txt, dragon.txt, tiger.txt
+// Banners disponibles en ../banners: yin-yang.txt, tiger.txt
 function banner() {
   const arte = path.resolve(__dirname, '..', 'banners', 'yin-yang.txt');
   try {
