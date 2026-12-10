@@ -7,6 +7,21 @@ Aquí no hay estrés, solo camino.
 
 > **Filosofía:** seguir un patrón = tranquilidad.
 
+```text
+        .-""""-.
+      .'        '.
+     /  ======   \
+    |  ======    |
+    |  '===='    |
+    |  (o   o)   |
+    |    __      |
+     \  '--'    /
+      '.      .'
+        '-..-'
+```
+
+El tigre guarda el jardín; el dragón vive en la CLI (`sdd`).
+
 ## Plugins
 
 | Plugin | Qué hace | Estado |

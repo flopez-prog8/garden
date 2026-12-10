@@ -10,9 +10,14 @@ const TEMPLATES = path.resolve(__dirname, '..', '..', 'templates');
 const SDD = path.join(process.cwd(), 'sdd');
 const SPECS = path.join(SDD, 'specs');
 
-const BANNER =
-  '  (o)  zen-sdd\n' +
-  '       metodo ligero de Spec-Driven Development\n';
+function banner() {
+  const dragon = path.resolve(__dirname, '..', 'banners', 'dragon.txt');
+  try {
+    return fs.readFileSync(dragon, 'utf8');
+  } catch {
+    return '  (o)  zen-sdd\n';
+  }
+}
 
 function existe(r) { return fs.existsSync(r); }
 function leer(r) { return existe(r) ? fs.readFileSync(r, 'utf8') : ''; }
@@ -44,7 +49,7 @@ function reemplazar(texto, mapa) {
 }
 
 function usage() {
-  console.log(BANNER + `
+  console.log(banner() + 'zen-sdd — metodo ligero de Spec-Driven Development\n\n' + `
 Uso:
   sdd init [nombre]       Crea AGENTS.md, CLAUDE.md y sdd/ (memory, roadmap, notas).
   sdd brainstorm          Prepara la lluvia de ideas (sdd/notas.md).
@@ -58,7 +63,7 @@ Uso:
 
 function init(args) {
   const nombre = args[0] || path.basename(process.cwd());
-  console.log('\n' + BANNER + 'init — ' + nombre + '\n');
+  console.log('\n' + banner() + 'zen-sdd · init — ' + nombre + '\n');
 
   escribir('AGENTS.md', reemplazar(plantilla('AGENTS.md'), { NOMBRE_PROYECTO: nombre }));
   escribir('CLAUDE.md', plantilla('CLAUDE.md'));
