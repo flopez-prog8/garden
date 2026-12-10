@@ -10,6 +10,10 @@ const TEMPLATES = path.resolve(__dirname, '..', '..', 'templates');
 const SDD = path.join(process.cwd(), 'sdd');
 const SPECS = path.join(SDD, 'specs');
 
+const BANNER =
+  '  (o)  zen-sdd\n' +
+  '       metodo ligero de Spec-Driven Development\n';
+
 function existe(r) { return fs.existsSync(r); }
 function leer(r) { return existe(r) ? fs.readFileSync(r, 'utf8') : ''; }
 
@@ -27,7 +31,7 @@ function slug(n) {
 function plantilla(nombre) {
   const r = path.join(TEMPLATES, nombre);
   if (!existe(r)) {
-    console.error('✗ No encuentro la plantilla: ' + r);
+    console.error('x No encuentro la plantilla: ' + r);
     process.exit(1);
   }
   return leer(r);
@@ -40,9 +44,7 @@ function reemplazar(texto, mapa) {
 }
 
 function usage() {
-  console.log(`
-zen-sdd — método ligero de Spec-Driven Development
-
+  console.log(BANNER + `
 Uso:
   sdd init [nombre]       Crea AGENTS.md, CLAUDE.md y sdd/ (memory, roadmap, notas).
   sdd brainstorm          Prepara la lluvia de ideas (sdd/notas.md).
@@ -56,7 +58,7 @@ Uso:
 
 function init(args) {
   const nombre = args[0] || path.basename(process.cwd());
-  console.log('\n🪷 zen-sdd · init — ' + nombre + '\n');
+  console.log('\n' + BANNER + 'init — ' + nombre + '\n');
 
   escribir('AGENTS.md', reemplazar(plantilla('AGENTS.md'), { NOMBRE_PROYECTO: nombre }));
   escribir('CLAUDE.md', plantilla('CLAUDE.md'));
@@ -76,7 +78,7 @@ function init(args) {
 function brainstorm() {
   const r = path.join(SDD, 'notas.md');
   if (!existe(r)) escribir(r, plantilla('sdd/notas.md'));
-  console.log('\n🧠 Lluvia de ideas — escribe en sdd/notas.md\n');
+  console.log('\nLluvia de ideas — escribe en sdd/notas.md\n');
   console.log('  Deja fluir: ideas, dudas, "y si…". Sin orden.');
   console.log('  Cuando una idea madure, conviértela en spec del roadmap.\n');
 }
@@ -98,7 +100,7 @@ function siguienteNumero() {
 function feature(args) {
   const nombre = args.join(' ');
   if (!nombre) {
-    console.error('✗ Falta el nombre: sdd feature <nombre>');
+    console.error('x Falta el nombre: sdd feature <nombre>');
     process.exit(1);
   }
   const n = siguienteNumero();
@@ -116,10 +118,10 @@ function buscarSpec(args) {
   );
   if (coincidencias.length === 1) return coincidencias[0];
   if (coincidencias.length > 1) {
-    console.error('✗ Varias specs coinciden: ' + coincidencias.join(', '));
+    console.error('x Varias specs coinciden: ' + coincidencias.join(', '));
     process.exit(1);
   }
-  console.error('✗ No encuentro la spec: ' + (texto || '?'));
+  console.error('x No encuentro la spec: ' + (texto || '?'));
   process.exit(1);
 }
 
@@ -132,7 +134,7 @@ function seccion(texto, titulo) {
 function plan(args) {
   const f = buscarSpec(args);
   const t = seccion(leer(path.join(SPECS, f)), 'Plan técnico');
-  console.log('\n📐 Plan técnico — ' + f + '\n');
+  console.log('\nPlan técnico — ' + f + '\n');
   console.log(t || '  (vacío)');
   console.log();
 }
@@ -140,7 +142,7 @@ function plan(args) {
 function validate(args) {
   const f = buscarSpec(args);
   const t = seccion(leer(path.join(SPECS, f)), 'Validación');
-  console.log('\n✅ Validación — ' + f + '\n');
+  console.log('\nValidación — ' + f + '\n');
   console.log(t || '  (vacío)');
   console.log();
 }
@@ -152,13 +154,13 @@ function contar(texto) {
 }
 
 function status() {
-  console.log('\n🗺️  Roadmap\n');
+  console.log('\nRoadmap\n');
   const roadmap = leer(path.join(SDD, 'roadmap.md'));
   console.log(roadmap || '  (no hay roadmap.md)');
 
   const archivos = especs();
   if (archivos.length) {
-    console.log('\n📊 Progreso por spec\n');
+    console.log('\nProgreso por spec\n');
     for (const f of archivos) {
       const t = leer(path.join(SPECS, f));
       const tar = contar(seccion(t, 'Tareas'));
@@ -190,7 +192,7 @@ if (!cmd || cmd === 'help' || cmd === '--help' || cmd === '-h') {
 } else if (cmd === 'status') {
   status();
 } else {
-  console.error('✗ Comando desconocido: ' + cmd + '\n');
+  console.error('x Comando desconocido: ' + cmd + '\n');
   usage();
   process.exit(1);
 }

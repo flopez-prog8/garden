@@ -1,4 +1,4 @@
-# 🪷 zen-sdd
+# zen-sdd
 
 Método **ligero** de Spec-Driven Development (SDD) para desarrollar con IA sin estrés.
 

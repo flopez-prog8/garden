@@ -1,6 +1,6 @@
 # Memory — memoria viva
 
-> 📌 Regla: actualiza este archivo al terminar **cada entregable** (spec, cambio, decisión).
+> Regla: actualiza este archivo al terminar **cada entregable** (spec, cambio, decisión).
 > Es la memoria entre sesiones: la IA la lee al arrancar y retoma sin re-explicar.
 
 ## Estado actual

@@ -1,4 +1,4 @@
-# 🪷 garden — mi jardín zen de plugins
+# garden — mi jardín zen de plugins
 
 Colección personal de **plugins y herramientas para desarrollar con IA de forma ligera y placentera**.
 
@@ -11,7 +11,7 @@ Aquí no hay estrés, solo camino.
 
 | Plugin | Qué hace | Estado |
 |---|---|---|
-| [zen-sdd](plugins/zen-sdd/) | Método ligero de **Spec-Driven Development**: método + skill para agentes + CLI + panel de seguimiento | 🌱 en crecimiento |
+| [zen-sdd](plugins/zen-sdd/) | Método ligero de **Spec-Driven Development**: método + skill para agentes + CLI + panel de seguimiento | en crecimiento |
 
 ## Cómo usar
 
