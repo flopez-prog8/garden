@@ -10,10 +10,11 @@ const TEMPLATES = path.resolve(__dirname, '..', '..', 'templates');
 const SDD = path.join(process.cwd(), 'sdd');
 const SPECS = path.join(SDD, 'specs');
 
+// Banners disponibles en ../banners: yin-yang.txt, dragon.txt, tiger.txt
 function banner() {
-  const dragon = path.resolve(__dirname, '..', 'banners', 'dragon.txt');
+  const arte = path.resolve(__dirname, '..', 'banners', 'yin-yang.txt');
   try {
-    return fs.readFileSync(dragon, 'utf8');
+    return fs.readFileSync(arte, 'utf8');
   } catch {
     return '  (o)  zen-sdd\n';
   }
