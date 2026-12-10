@@ -1,0 +1,15 @@
+{
+  "name": "zen-sdd",
+  "version": "0.1.0",
+  "description": "CLI ligera del método zen-sdd (Spec-Driven Development zen). Sin dependencias.",
+  "bin": {
+    "sdd": "./bin/sdd.js"
+  },
+  "scripts": {
+    "start": "node ./bin/sdd.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
